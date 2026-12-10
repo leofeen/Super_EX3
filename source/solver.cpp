@@ -283,12 +283,14 @@ Matrix<double> Solver::solve_mpi(double precision, int &iteration_count)
     int buf_space = std::max(std::floor(this->M / this->number_of_divisions_x) + 1, std::floor(this->N / this->number_of_divisions_y) + 1);
     Matrix<double> send_buf_descent(4, buf_space);
 
+    #pragma omp parallel for
     for (int i = 0; i < local_x_dim; i++)
     {
         send_buf_descent.set(1, i, descent.get(i, 0));
         send_buf_descent.set(0, i, descent.get(i, local_y_dim-1)); 
     }
-
+    
+    #pragma omp parallel for
     for (int j = 0; j < local_y_dim; j++)
     {
         send_buf_descent.set(2, j, descent.get(0, j));  

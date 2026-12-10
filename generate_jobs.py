@@ -45,7 +45,7 @@ def generate_mpi_omp_file(m: str, n:str, threads: int, procs: int) -> None:
             number_of_cores = threads
         else:
             number_of_cores = threads // 2
-        file.write(f'#BSUB -x\n#BSUB -m "polus-c2-ib polus-c4-ib"\n#BSUB -W 00:15\n#BSUB -n {procs}\n#BSUB -o "MPI.%J.out"\n#BSUB -e "MPI.%J.err"\n#BSUB -R "affinity[core({number_of_cores})]"\nnexport OMP_NUM_THREADS={threads} OMP_PROC_BIND=close\n/polusfs/lsf/openmp/launchOpenMP.py mpiexec ./MPI_OMP {m} {n} {threads}')
+        file.write(f'#BSUB -x\n#BSUB -m "polus-c2-ib polus-c4-ib"\n#BSUB -W 00:15\n#BSUB -n {procs}\n#BSUB -o "MPI_OMP.%J.out"\n#BSUB -e "MPI_OMP.%J.err"\n#BSUB -R "affinity[core({number_of_cores})]"\nexport OMP_NUM_THREADS={threads} OMP_PROC_BIND=close\nmpiexec ./MPI_OMP {m} {n} {threads}')
 
 
 def generate_all_files() -> None:
