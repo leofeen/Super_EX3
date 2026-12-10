@@ -6,12 +6,12 @@ NUMBER_OF_BATCHES = 5
 COMMON_BATCH_PATH = r"./batch_"
 
 
-def compute_and_write_omp_averages() -> None:
-    omp_jobs = JOB_CONFIGS['OMP']
+def compute_and_write_mpi_omp_averages() -> None:
+    omp_jobs = JOB_CONFIGS['MPI_OMP']
     with open("averages.txt", "w") as file:
         file.write("M, N, threads, average, iterations, max-min, acceleration\n")
 
-    for key, threads in omp_jobs.items():
+    for key, (threads, _) in omp_jobs.items():
         m, n = key.split()
         grid_max_time = 0
         for thread in threads:
@@ -39,11 +39,11 @@ def compute_and_write_omp_averages() -> None:
 
 
 def plot_acceleration() -> None:
-    omp_jobs = JOB_CONFIGS['OMP']
+    omp_jobs = JOB_CONFIGS['MPI_OMP']
     
     with open("./averages.txt", "r") as file:
         file.readline()
-        for key, threads in omp_jobs.items():
+        for key, (threads, _) in omp_jobs.items():
             m, n = key.split()
             mn_result = []
             for _ in threads:
@@ -57,5 +57,5 @@ def plot_acceleration() -> None:
 
 
 if __name__ == "__main__":
-    # compute_and_write_omp_averages()
+    # compute_and_write_mpi_omp_averages()
     plot_acceleration()
